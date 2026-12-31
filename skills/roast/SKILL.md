@@ -200,7 +200,12 @@ policies above only.
    still owns posting the review — a subagent gathers evidence, it never
    becomes a second reviewer with its own voice or a shortcut around the
    rest of this Default Path.
-6. Rank findings by severity (see below). Group findings that land on the
+6. Triage each finding by the Triage section of
+   `context/policies/review-policy.md` (bundled section if the target copy has
+   no triage rules) before posting: leave out what it lets you dismiss, and
+   mark unrun bug findings as it describes. This pass writes no proof files;
+   that is `forgehand`'s job.
+   Rank findings by severity (see below). Group findings that land on the
    same file/line into a single inline comment instead of stacking multiple
    comments on one line.
 7. Post the findings as one PR review through the GitHub MCP connector:

@@ -67,6 +67,27 @@ convention is a judgment call, not a violation — tag it `[JUDGMENT CALL]`
 instead of a severity, so it reads as a suggestion rather than an enforced
 rule the repo doesn't actually have.
 
+## Triage
+
+Triage decides what to do with a finding once it exists, whether it came from
+`roast`, a bot, or a person. Check it against the code first; a finding's own
+wording or severity is a claim, not proof.
+
+- **Fix** — the problem is real.
+- **Dismiss** — the finding is false. Show the evidence (the caller, the guard,
+  the rule, the run), and get the user's go-ahead per `approval-policy.md`
+  before posting the decline.
+- **Ask** — the finding is about security or data loss, is rated Critical, or
+  is unclear. Never dismiss one of these without the user's answer, however
+  strong the evidence looks. A real one can be fixed without this extra ask.
+
+Evidence depends on the kind of finding:
+
+- **Bug** — a run that shows the failure, then the same run passing after the
+  fix. If it cannot be run, mark it `Unproven: <reason>`. A failed or
+  impossible reproduction does not make a finding false; treat it as unclear.
+- **Policy** — cite the rule. No run is needed.
+
 ## Open Questions
 
 Use open questions only when a real ambiguity remains after reviewing the

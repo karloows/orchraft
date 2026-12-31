@@ -11,7 +11,8 @@ findings instead of stopping after one ship or roast pass.
 ## At A Glance
 
 1. Read the live branch and pull-request state with `runes`.
-2. If findings exist, hand them to `Forgehand` for fixes.
+2. If findings exist, [triage](#triage) them and hand the ones to fix to
+   `Forgehand`.
 3. When fixes are ready, hand off to `Raid Captain` / `ship` to commit, push,
    update the PR, and resolve review threads whose findings the diff actually
    fixes, per `ship` and `context/policies/approval-policy.md`.
@@ -34,6 +35,20 @@ findings instead of stopping after one ship or roast pass.
 - Do not merge, force-push, delete, or close/reopen issues.
 - Do not treat stale/older-head clean state as completion.
 - Do not keep looping on declined findings; stop for user decision.
+
+## Triage
+
+Before any fix, sort every finding (from `roast`, a bot, or a person) into fix,
+dismiss, or ask, by the Triage section of `context/policies/review-policy.md`
+(target repo copy when present, else
+`${CLAUDE_PLUGIN_ROOT}/context/policies/review-policy.md`; if the target copy
+has no triage rules, use the bundled section).
+
+- **Fix:** for a bug, have `Forgehand` show the failing run before changing
+  code and the passing run after. Report both.
+- **Dismiss:** change no code for it. Show the evidence and ask before the
+  decline is posted through `ship`.
+- **Ask:** put the question to the user and wait.
 
 ## Completion
 
