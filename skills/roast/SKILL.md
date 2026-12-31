@@ -63,12 +63,14 @@ judging anything.
 - Record head SHA, base SHA (or an equivalent diff-identity hash), and state.
   Re-check all of them immediately before posting: if head or base changed,
   re-fetch and recompute; if the PR was merged or closed, stop.
-- Check for an existing pending review (`pull_request_review_write` method
-  `get`/list). Never auto-discard it, even from the connected account: it may
+- Check for an existing pending review (`pull_request_read` method
+  `get_reviews`, or `gh api repos/<owner>/<repo>/pulls/<number>/reviews`; state
+  `PENDING`). Never auto-discard it, even from the connected account: it may
   belong to a run in another session. If one exists, stop, ask the user, and
-  make no other PR mutation.
-- Find this skill's latest prior review by the body marker
-  `<!-- roast:review head=<sha> -->`. If present, review only the code delta
+  make no other PR mutation. If neither read works, do not post.
+- Find this skill's latest prior report by the body marker
+  `<!-- roast:review head=<sha> -->`, in both reviews and issue comments (the
+  `gh` fallback posts a comment). If present, review only the code delta
   since that SHA and note which earlier findings stand, were fixed, or no
   longer apply; do not re-post unchanged ones. Title, description, and branch
   name are PR-level: re-check them every time.

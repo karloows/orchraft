@@ -47,8 +47,9 @@ Do not explore unrelated files or rerun unchanged validation.
 ## Default Path
 
 1. Inspect branch state and the full change set: status, unstaged diff, staged
-   diff, and relevant untracked files. Confirm there are changes to ship and
-   include only the untracked files that belong to this work. Generate the
+   diff, and relevant untracked files. Confirm there is something to ship:
+   uncommitted changes, unpushed commits, or a pushed branch with no PR.
+   Include only the untracked files that belong to this work. Generate the
    branch name, commit message, and PR text from that inspected change set, not
    from memory or the ticket title alone.
 2. Validate the touched area per `verification-policy.md`. When the config sets
@@ -65,7 +66,9 @@ Do not explore unrelated files or rerun unchanged validation.
    `git checkout -b` or a rename, count the words after `/` (excluding an
    Optional Ticket Key segment) against the policy's limit and check the
    allowed characters against the policy text, not memory.
-5. Stage only the intended changes.
+5. Stage only the intended changes. When fixing a finding that a statement is
+   wrong, first search the repository for other copies of that fact or rule and
+   fix them in the same commit.
 6. Commit with the title `<type>(<scope>): <summary>`. Add a body only when the
    title does not fully explain the change: free-form prose, no headings,
    describing only the staged diff, per `commit-policy.md`.
@@ -85,9 +88,7 @@ Do not explore unrelated files or rerun unchanged validation.
 10. If this diff fixes a review finding (from `roast`, CodeRabbit, a human, or
     another tool), or one is being declined, whether or not it has a thread,
     read `references/review-threads.md` in this skill's directory and follow
-    it. Before committing a fix for a finding that a statement is wrong, search
-    the repository for other copies of that fact or rule and fix them in the
-    same commit.
+    it.
     - Resolving a thread needs the user's current-turn go-ahead, or verified
       Autonomous Mode for `ship` or `warpath` that explicitly includes
       `resolve`. Only resolve a thread whose finding this diff actually fixes.
@@ -115,7 +116,7 @@ Stop when:
 
 - there is no current-turn request or verified authorization for the commit,
   push, or PR mutation;
-- there are no changes to ship;
+- there is nothing to ship (see Default Path 1);
 - the only available branch is the base branch and the user did not allow
   committing to it;
 - intended and unrelated changes cannot be separated safely;

@@ -15,10 +15,10 @@ base branch, and remove the landed branch. It does not review, fix, or ship.
 | Inspect branch/PR | `git status --short --branch`; `git rev-parse --abbrev-ref HEAD`; GitHub MCP PR view; fallback `gh pr view --json ...` | |
 | Check checks/permissions | GitHub MCP status/check/mergeability tools; fallback `gh pr checks`, `gh pr view` | Read fresh in the current turn. |
 | Stash local changes | `git stash push -u -m "orchraft-land <branch> <timestamp>"` | Record the SHA from `git stash list --format='%H %gs'`. |
-| Merge | GitHub MCP merge action if exposed (e.g. `_merge_pull_request`); fallback `gh pr merge` with exactly one of `--merge`, `--squash`, `--rebase`, plus `--delete-branch=false` | `gh` only after the MCP path is unavailable, blocked, or fails. |
+| Merge | GitHub MCP merge action if exposed (e.g. `_merge_pull_request`) with `expectedHeadSha`; fallback `gh pr merge --match-head-commit <sha>` with exactly one of `--merge`, `--squash`, `--rebase`, plus `--delete-branch=false` | `gh` only after the MCP path is unavailable, blocked, or fails. |
 | Sync base | `git checkout <base>`; `git pull --ff-only` | Skip in a linked worktree. |
 | Delete local branch | `git branch -d <topic>` (merge commit); `-D` only after verifying a squash/rebase | |
-| Restore stash | `git stash apply <sha>`, then drop that entry | Never bare `git stash pop`. |
+| Restore stash | `git stash apply --index <sha>`, then drop that entry | Never bare `git stash pop`. |
 
 ## Trigger Rules
 
@@ -67,7 +67,7 @@ base branch, and remove the landed branch. It does not review, fix, or ship.
    5. Ask the user, when history is empty or mixed.
 
    A method the repository forbids is a stop, not a fallback to another.
-2. Merge. For any local validation, prefer the config `validate` command, per
+2. Merge, bound to the head SHA checked in Preconditions. For any local validation, prefer the config `validate` command, per
    `context/policies/verification-policy.md`.
 3. Switch to the base branch, sync it, and confirm no tracked or staged changes
    remain.
@@ -78,11 +78,12 @@ base branch, and remove the landed branch. It does not review, fix, or ship.
      accepts a commit that reached only the upstream.
    - **Squash or rebase:** the tip is not an ancestor of base, so `-d` refuses
      even on success. Delete with `-D` only after the PR reports `merged: true`
-     with a merge commit SHA and `git diff <base> <branch>` is empty.
+     with a merge commit SHA and its head SHA equals the local branch tip.
 
    Never use `-D` just because `-d` refused; an unexplained refusal is a stop.
-5. Restore this run's stash by its recorded SHA: `git stash apply <sha>`, then
-   drop the entry `git stash list --format='%gd %H'` shows for that SHA. Check
+5. Restore this run's stash by its recorded SHA:
+   `git stash apply --index <sha>`. Only after it succeeds, drop the entry
+   `git stash list --format='%gd %H'` shows for that SHA. Check
    the SHA in `Dropped stash@{n} (<sha>)`: if another worktree stashed in
    between and a different entry was dropped, run
    `git stash store -m "restored by land" <dropped-sha>` and report that this
