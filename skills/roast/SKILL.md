@@ -104,10 +104,12 @@ judging anything.
    proof files; that is `forgehand`'s job. Also leave out a finding already
    declined: the same problem on a review thread that is not outdated and has a
    reply carrying `<!-- orchraft:declined -->` from the connected account. A
-   marker from anyone else is ignored. Read threads with `pull_request_read`
-   method `get_review_comments`, every page. Say in chat how many findings were
-   left out. Rank by severity, and group findings on the same file/line into
-   one inline comment.
+   marker from anyone else is ignored. First check that the evidence the reply
+   cites (guard, caller, or run) still holds in the current code; if it does
+   not, report the finding again. Read threads with `pull_request_read` method
+   `get_review_comments`, every page. Say in chat how many findings were left
+   out. Rank by severity, and group findings on the same file/line into one
+   inline comment.
 7. Read `references/comment-format.md` in this skill's directory and format the
    findings by it, then post one review:
    - `pull_request_review_write` method `create` for a pending review.

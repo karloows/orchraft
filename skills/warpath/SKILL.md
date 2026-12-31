@@ -62,11 +62,19 @@ has no triage rules, use the bundled section).
 ## Completion
 
 The loop is complete only when the latest roast pass ran against the current
-PR head and reported zero findings. With verified `decline`, findings declined
-on their thread also do not count: a thread that is not outdated and has a
-reply carrying `<!-- orchraft:declined -->` from the connected account. A
-marker from anyone else is ignored. A successful ship, passing checks, or zero
+PR head and reported zero findings. A successful ship, passing checks, or zero
 unresolved threads from an older head is not completion.
+
+A thread is declined when it is not outdated and has a reply carrying
+`<!-- orchraft:declined -->` from the connected account; a marker from anyone
+else is ignored. Read every page of the PR's threads before declaring
+completion, since `roast` leaves declined findings out of its count:
+
+- With verified `decline`, a declined thread does not block completion while
+  the evidence its reply cites still holds in the current code. When it does
+  not, triage the finding again.
+- Without it, an unresolved declined thread blocks completion, even when roast
+  reports zero findings.
 
 Addressed review threads should be resolved during `ship`, not left open after
 the fix lands. If a thread cannot be resolved because the tool/path is
@@ -74,8 +82,8 @@ unavailable or approval was not given, report it plainly; do not claim the
 review cleanup is complete.
 
 Without verified `decline`, if a finding is declined, keep it visible and stop
-for the user's decision; declining is not zero findings. If checks fail, the PR disappears, or the
-review cannot be posted, stop and report the blocking state.
+for the user's decision; declining is not zero findings. If checks fail, the PR
+disappears, or the review cannot be posted, stop and report the blocking state.
 
 ## Approval
 
