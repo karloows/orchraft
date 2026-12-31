@@ -1,11 +1,11 @@
 # Review Policy
 
 This policy defines how an AI reviewing a pull request's diff — such as the
-`roast` skill — ranks findings and reports them. User instructions,
-project-local rules, `AGENTS.md`, and higher-priority repo instructions still
-take precedence — a target repo's own review conventions (a CONTRIBUTING
-guide, PR template checklist, or CI-enforced review gate) override this
-default.
+`roast` skill — ranks findings, reports them, and decides what to do with
+them. User instructions, project-local rules, `AGENTS.md`, and
+higher-priority repo instructions still take precedence — a target repo's own
+review conventions (a CONTRIBUTING guide, PR template checklist, or
+CI-enforced review gate) override this default.
 
 ## Purpose
 
@@ -66,6 +66,29 @@ Something that looks wrong but isn't backed by a policy or a visible repo
 convention is a judgment call, not a violation — tag it `[JUDGMENT CALL]`
 instead of a severity, so it reads as a suggestion rather than an enforced
 rule the repo doesn't actually have.
+
+## Triage
+
+Triage decides what to do with a finding once it exists, whether it came from
+`roast`, a bot, or a person. Check it against the code first; a finding's own
+wording or severity is a claim, not proof.
+
+- **Fix** — the problem is real.
+- **Dismiss** — the finding is false. Show the evidence (the caller, the guard,
+  the rule, the run), and get the user's go-ahead per `approval-policy.md`
+  before posting the decline.
+- **Ask** — the finding is about security or data loss, is rated Critical, or
+  is unclear. Never dismiss one of these without the user's answer, however
+  strong the evidence looks. A real one can be fixed without this extra ask.
+
+Evidence depends on the kind of finding:
+
+- **Bug** — a run that shows the failure, then the same run passing after the
+  fix. If it cannot be run, mark it `Unproven: <reason>`. A failed or
+  impossible reproduction does not make a finding false; treat it as unclear,
+  so ask before dismissing it. If the code shows it is real, fix it and keep
+  the mark.
+- **Policy** — cite the rule. No run is needed.
 
 ## Open Questions
 
