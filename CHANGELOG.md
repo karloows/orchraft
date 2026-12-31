@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/karloows/orchraft/compare/v1.5.0...v1.6.0) (2026-12-31)
+
+
+### Features
+
+* add fix, dismiss or ask rules for findings ([#100](https://github.com/karloows/orchraft/issues/100)) ([cda1419](https://github.com/karloows/orchraft/commit/cda14193f9362e52bd8c1172ad3c99d255a8e51b))
+
 ## [1.5.0](https://github.com/karloows/orchraft/compare/v1.4.0...v1.5.0) (2026-11-27)
 
 
