@@ -115,14 +115,16 @@ mutation needs the user's current-turn go-ahead.
 ```jsonc
 "autonomous": {
   "ship": ["branch", "commit", "push", "pr"],
-  "warpath": ["branch", "commit", "push", "pr", "review", "resolve"]
+  "warpath": ["branch", "commit", "push", "pr", "review", "resolve", "decline"]
 }
 ```
 
 `ship` authorizes standalone shipping. `warpath` authorizes the repeated
 fix → ship → roast workflow; its actions must be named explicitly, including
 `review` for posting each PR review and `resolve` for resolving review threads
-whose findings the diff actually fixes. A Warpath run still requires the user
+whose findings the diff actually fixes. `decline` is for `warpath` only and is
+never implied by another action: it authorizes replying to a false finding
+with evidence, within the limits `approval-policy.md` sets. A Warpath run still requires the user
 to start the workflow, but does not ask again for the listed actions during its
 cycles.
 

@@ -65,5 +65,8 @@
   //     "ship": ["branch", "commit", "push", "pr"],
   //     "warpath": ["branch", "commit", "push", "pr", "review", "resolve"]
   //   }
+  // Add "decline" to the warpath list to also let it answer a false finding
+  // with evidence and carry on. Security, data loss, Critical and unclear
+  // findings still stop for you.
   "autonomous": {}
 }

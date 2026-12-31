@@ -28,7 +28,7 @@ visible text with a blank line and the hidden marker
 `<!-- orchraft:declined -->`, which `reckoning` searches for; it is not part of
 the stated reason.
 
-After the go-ahead, post it with `add_reply_to_pull_request_comment`. If that
+Once authorized per `ship`'s Default Path, post it with `add_reply_to_pull_request_comment`. If that
 MCP path is unavailable, fall back to:
 
 ```bash

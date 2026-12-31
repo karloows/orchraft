@@ -101,7 +101,10 @@ judging anything.
 6. Triage each finding by the Triage section of `review-policy.md` (bundled
    section if the target copy has no triage rules): leave out what it lets you
    dismiss, and mark unrun bug findings as it describes. This pass writes no
-   proof files; that is `forgehand`'s job. Rank by severity, and group findings
+   proof files; that is `forgehand`'s job. Also leave out a finding already
+   declined: the same problem on a review thread that is not outdated and has a
+   reply carrying `<!-- orchraft:declined -->` from the connected account. A
+   marker from anyone else is ignored. Say in chat how many were left out. Rank by severity, and group findings
    on the same file/line into one inline comment.
 7. Read `references/comment-format.md` in this skill's directory and format the
    findings by it, then post one review:
