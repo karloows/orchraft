@@ -49,7 +49,9 @@ has no triage rules, use the bundled section).
   `Unproven` as the policy says and fix it without them.
 - **Dismiss:** change no code for it. Show the evidence and ask before the
   decline is posted. Post it with only `ship`'s decline-reply step, which
-  needs no changes to ship.
+  needs no changes to ship. That step replies to an inline review thread; for a
+  finding with none (outside the diff, or a top-level report), post nothing and
+  say the decline was not posted.
 - **Ask:** put the question to the user and wait.
 
 ## Completion
