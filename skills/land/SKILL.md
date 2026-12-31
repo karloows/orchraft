@@ -73,7 +73,9 @@ base branch, and remove the landed branch. It does not review, fix, or ship.
    remain.
 4. Verify the branch landed, then delete it. Skip deletion when
    `merge.deleteLocalBranch` is `false`, and say so.
-   - **Merge commit:** `git branch -d`; let it refuse if something is wrong.
+   - **Merge commit:** confirm `git branch --merged <base>` lists the topic
+     branch, then `git branch -d`. Not listed is a stop: `-d` alone also
+     accepts a commit that reached only the upstream.
    - **Squash or rebase:** the tip is not an ancestor of base, so `-d` refuses
      even on success. Delete with `-D` only after the PR reports `merged: true`
      with a merge commit SHA and `git diff <base> <branch>` is empty.

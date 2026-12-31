@@ -82,8 +82,8 @@ Do not explore unrelated files or rerun unchanged validation.
    - On update, re-read the whole body against the branch as it now stands:
      commit counts, touched files, and the commit each validation claim ran
      against go stale. Correct or re-run whatever no longer holds.
-10. If the PR has open review threads (from `roast`, CodeRabbit, a human, or
-    another tool) that this diff fixes, or whose finding is being declined,
+10. If this diff fixes a review finding (from `roast`, CodeRabbit, a human, or
+    another tool), or one is being declined, whether or not it has a thread,
     read `references/review-threads.md` in this skill's directory and follow
     it. Before committing a fix for a finding that a statement is wrong, search
     the repository for other copies of that fact or rule and fix them in the

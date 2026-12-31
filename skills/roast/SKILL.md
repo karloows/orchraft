@@ -17,9 +17,9 @@ it does not fix, and it reviews the PR as a whole, after `ship` has created it.
 | Review diff | `read`/`grep`/targeted file reads; parallel read-only subagents for large diffs | No mutations. |
 | Post review | GitHub MCP `pull_request_review_write` (create, submit_pending) + `add_comment_to_pending_review`; fallback `gh api` issue comment only if the MCP review path is unavailable | Confirm a returned review ID/URL. |
 
-Needs a GitHub MCP connector with comment/review write access (without it,
-findings are chat-only), `gh` authenticated as the fallback, and an open
-non-draft pull request.
+Needs an open non-draft pull request, and a GitHub MCP connector with
+comment/review write access or an authenticated `gh` as the fallback. With
+neither posting path, findings are chat-only.
 
 ## Trigger Rules
 

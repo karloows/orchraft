@@ -33,7 +33,7 @@ language as the review body, top to bottom:
 > **💡 Minor** · Table of contents out of sync
 
 `Contents` stops at `Handoff`, but the file has a `## Response Examples`
-section (line 114). `land`'s Contents already lists it.
+section (line 114).
 
 **🛠️ Fix:** Add the missing entry so the table of contents matches the file.
 
