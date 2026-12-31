@@ -1,7 +1,7 @@
 # Review Policy
 
 This policy defines how an AI reviewing a pull request's diff — such as the
-`roast` skill — ranks findings and reports them. User instructions,
+`roast` skill — ranks findings, reports them, and decides what to do with them. User instructions,
 project-local rules, `AGENTS.md`, and higher-priority repo instructions still
 take precedence — a target repo's own review conventions (a CONTRIBUTING
 guide, PR template checklist, or CI-enforced review gate) override this

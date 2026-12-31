@@ -336,7 +336,7 @@ falling back to the copy bundled with the plugin.
   (Codex's read-only `.git`, no network) and handle it by per-command
   escalation, never by bypassing `ship`/`land` through the GitHub API.
 - `context/policies/review-policy.md`: reviewer priority order, severity
-  levels, and findings format for PR review.
+  levels, findings format, and triage (fix, dismiss or ask) for PR review.
 - `context/policies/verification-policy.md`: what counts as validation before
   a change is reported ready to ship or land, how to report results honestly,
   and edge cases like flaky or pre-existing failures.

@@ -45,9 +45,11 @@ dismiss, or ask, by the Triage section of `context/policies/review-policy.md`
 has no triage rules, use the bundled section).
 
 - **Fix:** for a bug, have `Forgehand` show the failing run before changing
-  code and the passing run after. Report both.
+  code and the passing run after. Report both. If it cannot be run, mark it
+  `Unproven` as the policy says and fix it without them.
 - **Dismiss:** change no code for it. Show the evidence and ask before the
-  decline is posted through `ship`.
+  decline is posted. Post it with only `ship`'s decline-reply step, which
+  needs no changes to ship.
 - **Ask:** put the question to the user and wait.
 
 ## Completion
