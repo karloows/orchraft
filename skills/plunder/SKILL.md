@@ -101,7 +101,7 @@ history.
   page holds still needs every `roast` pass counted, not just the first
   page's. Across every page, find each review whose body ends in `roast`'s
   delta-tracking marker (`<!-- roast:review head=<sha> -->`, from
-  `skills/roast/SKILL.md`'s Comment Format) and parse that review's
+  `roast`'s comment-format reference) and parse that review's
   scoreboard table — the
   `| 🚨 Critical | ⚠️ Important | 💡 Minor | 🤔 Judgment calls |` row `roast`
   always posts — for that pass's finding counts. Sum across every `roast`
@@ -125,7 +125,7 @@ history.
   sources.
 - Within each `roast`-attributed thread, classify its fate the same way
   `reckoning` reads the `<!-- orchraft:declined -->` marker `ship` writes
-  (`skills/ship/SKILL.md` Default Path step 12): resolved with no decline
+  (`ship`'s review-threads reference): resolved with no decline
   reply → **fixed**; a decline reply present and the thread still
   unresolved → **declined, standing**; a decline reply present and the
   thread later resolved → **declined, settled**; unresolved with no decline

@@ -88,7 +88,7 @@ conversation.
   head SHA, mergeable state, check runs/status, and its most recent
   reviews. Search both PR reviews and issue comments for `roast`'s
   delta-tracking marker (`<!-- roast:review head=<sha> -->`) from its
-  Comment Format — `roast` falls back to posting as an issue comment when
+  comment-format reference — `roast` falls back to posting as an issue comment when
   its review-write path is unavailable, so a fallback report would carry
   the marker there instead of in a review. If both a review and an issue
   comment carry the marker, use the one posted most recently. Use its
