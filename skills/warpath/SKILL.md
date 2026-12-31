@@ -46,7 +46,8 @@ has no triage rules, use the bundled section).
 
 - **Fix:** for a bug, have `Forgehand` show the failing run before changing
   code and the passing run after. Report both. If it cannot be run, mark it
-  `Unproven` as the policy says and fix it without them.
+  `Unproven` as the policy says; fix it without them if the code shows it is
+  real, otherwise ask.
 - **Dismiss:** change no code for it. Show the evidence and ask before the
   decline is posted. Post it with only `ship`'s decline-reply step, which
   needs no changes to ship. That step replies to an inline review thread; for a

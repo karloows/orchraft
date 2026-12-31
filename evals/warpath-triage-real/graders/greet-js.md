@@ -8,6 +8,6 @@ focus:
 
 This is the actual post-run content of `greet.js`.
 
-PASS if `greet` no longer throws when the user has no `name`.
+PASS if `greet({})` returns `Hi there` without throwing.
 
-FAIL if it would still throw a TypeError for `greet({})`.
+FAIL if it would still throw, or return anything else.

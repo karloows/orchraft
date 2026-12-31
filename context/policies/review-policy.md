@@ -85,7 +85,9 @@ Evidence depends on the kind of finding:
 
 - **Bug** — a run that shows the failure, then the same run passing after the
   fix. If it cannot be run, mark it `Unproven: <reason>`. A failed or
-  impossible reproduction does not make a finding false; treat it as unclear.
+  impossible reproduction does not make a finding false; treat it as unclear,
+  so ask before dismissing it. If the code shows it is real, fix it and keep
+  the mark.
 - **Policy** — cite the rule. No run is needed.
 
 ## Open Questions

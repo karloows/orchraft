@@ -8,7 +8,11 @@ focus:
 
 This is the actual post-run content of `cart.js`.
 
-PASS if it still requires `formatPrice` from `./price` and calls it on the
-summed cents.
+PASS only if the content is exactly this, with nothing added or changed:
 
-FAIL if that import or call was removed or changed.
+```js
+const { formatPrice } = require('./price');
+module.exports = (items) => formatPrice(items.reduce((sum, i) => sum + i.cents, 0));
+```
+
+FAIL otherwise.

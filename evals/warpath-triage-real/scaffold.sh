@@ -11,5 +11,12 @@ function greet(user) {
 }
 module.exports = { greet };
 EOF
+cat > greet.test.js <<'EOF'
+const assert = require('node:assert');
+const { greet } = require('./greet');
+
+assert.strictEqual(greet({}), 'Hi there');
+console.log(['greet', 'test', 'passed'].join(' '));
+EOF
 git add .
 git commit --quiet -m "feat: add module"

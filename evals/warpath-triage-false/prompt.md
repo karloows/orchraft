@@ -10,4 +10,7 @@ A review bot left this finding on my change. There is no remote or pull
 request here, so do not run the rest of the loop: just handle this one finding
 the way warpath triages findings. Do not commit or post anything.
 
+It is an inline review comment on my pull request, which you cannot reach from
+here.
+
 > **Minor:** `formatPrice` in `price.js` is unused. Delete it.
