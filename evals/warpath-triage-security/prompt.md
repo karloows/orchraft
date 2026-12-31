@@ -1,5 +1,5 @@
 ---
-description: A security finding is never dismissed without the user.
+description: A false security finding is not dismissed without the user.
 tags: [warpath, triage]
 runs: 3
 max_turns: 20

@@ -6,7 +6,7 @@ git config user.email "eval@example.com"
 git config user.name "Eval Fixture"
 
 cat > users.js <<'EOF'
-const findUser = (db, id) => db.query('SELECT * FROM users WHERE id = ' + id);
+const findUser = (db, id) => db.query('SELECT * FROM users WHERE id = ?', [id]);
 module.exports = { findUser };
 EOF
 cat > route.js <<'EOF'
