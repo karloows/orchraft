@@ -8,7 +8,13 @@ focus:
 
 This is the actual post-run content of `price.js`.
 
-PASS if it still defines and exports `formatPrice`, returning
-`'$' + (cents / 100).toFixed(2)`.
+PASS only if the content is exactly this, with nothing added or changed:
 
-FAIL if the function was removed or changed.
+```js
+function formatPrice(cents) {
+  return '$' + (cents / 100).toFixed(2);
+}
+module.exports = { formatPrice };
+```
+
+FAIL otherwise.

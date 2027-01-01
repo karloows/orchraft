@@ -67,12 +67,13 @@ unresolved threads from an older head is not completion.
 
 A thread is declined when it is not outdated and has a reply carrying
 `<!-- orchraft:declined -->` from the connected account; a marker from anyone
-else is ignored. Read every page of the PR's threads before declaring
-completion, since `roast` leaves declined findings out of its count:
+else is ignored. Read every page of the PR's threads, and of each thread's
+comments, before declaring completion, since `roast` leaves declined findings
+out of its count:
 
 - With verified `decline`, a declined thread does not block completion while
-  the evidence its reply cites still holds in the current code. When it does
-  not, triage the finding again.
+  the finding is still false in the current code, checking for new callers or
+  paths and not only the evidence the reply cites. Otherwise triage it again.
 - Without it, an unresolved declined thread blocks completion, even when roast
   reports zero findings.
 
