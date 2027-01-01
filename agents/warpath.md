@@ -1,6 +1,6 @@
 ---
 name: warpath
-description: Orchestrates fix, ship, and roast cycles until the latest pull-request review is clean; approval-sensitive and never merges.
+description: Orchestrates fix, ship, and roast cycles until the latest pull-request review is clean or 5 rounds have run; approval-sensitive and never merges.
 tools: Read, Glob, Grep, Bash, Agent, Skill
 skills:
   - warpath
