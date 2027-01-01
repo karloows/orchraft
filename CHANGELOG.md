@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.0](https://github.com/karloows/orchraft/compare/v1.6.0...v1.7.0) (2027-01-01)
+
+
+### Features
+
+* add an opt-in decline action for warpath ([#104](https://github.com/karloows/orchraft/issues/104)) ([9a87974](https://github.com/karloows/orchraft/commit/9a87974d06839d624c5b714684d1924fc7e9ea8f))
+
+
+### Bug Fixes
+
+* shorten the ship, roast and land skills and close rule gaps ([#102](https://github.com/karloows/orchraft/issues/102)) ([1b782c5](https://github.com/karloows/orchraft/commit/1b782c589b4b755fc32a11b3b5b79baefb0f131d))
+
 ## [1.6.0](https://github.com/karloows/orchraft/compare/v1.5.0...v1.6.0) (2026-12-31)
 
 
