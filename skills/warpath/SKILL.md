@@ -34,7 +34,8 @@ findings instead of stopping after one ship or roast pass.
 **Fast Path / Do Not**
 - Do not merge, force-push, delete, or close/reopen issues.
 - Do not treat stale/older-head clean state as completion.
-- Do not keep looping on declined findings; stop for user decision.
+- Do not keep looping on declined findings; without `autonomous.warpath`
+  `decline`, stop for the user's decision.
 
 ## Triage
 
@@ -49,10 +50,13 @@ has no triage rules, use the bundled section).
   `Unproven` as the policy says; fix it without them if the code shows it is
   real, otherwise ask.
 - **Dismiss:** change no code for it. Show the evidence and ask before the
-  decline is posted. Post it with only `ship`'s decline-reply step, which
+  decline is posted, unless verified `autonomous.warpath` names `decline`;
+  then post it without asking, say that is why, and continue. The reply must
+  cite the evidence: the command and its output, or the code that already
+  handles the case. Post it with only `ship`'s decline-reply step, which
   needs no changes to ship. That step replies to an inline review thread; for a
-  finding with none (outside the diff, or a top-level report), post nothing and
-  say the decline was not posted.
+  finding with none (outside the diff, or a top-level report), post nothing,
+  say the decline was not posted, and stop.
 - **Ask:** put the question to the user and wait.
 
 ## Completion
@@ -61,14 +65,26 @@ The loop is complete only when the latest roast pass ran against the current
 PR head and reported zero findings. A successful ship, passing checks, or zero
 unresolved threads from an older head is not completion.
 
+A thread is declined when it is not outdated and has a reply carrying
+`<!-- orchraft:declined -->` from the connected account; a marker from anyone
+else is ignored. Read every page of the PR's threads, and of each thread's
+comments, before declaring completion, since `roast` leaves declined findings
+out of its count:
+
+- With verified `decline`, a declined thread does not block completion while
+  the finding is still false in the current code, checking for new callers or
+  paths and not only the evidence the reply cites. Otherwise triage it again.
+- Without it, an unresolved declined thread blocks completion, even when roast
+  reports zero findings.
+
 Addressed review threads should be resolved during `ship`, not left open after
 the fix lands. If a thread cannot be resolved because the tool/path is
 unavailable or approval was not given, report it plainly; do not claim the
 review cleanup is complete.
 
-If a finding is declined, keep it visible and stop for the user's decision;
-declining is not zero findings. If checks fail, the PR disappears, or the
-review cannot be posted, stop and report the blocking state.
+Without verified `decline`, if a finding is declined, keep it visible and stop
+for the user's decision; declining is not zero findings. If checks fail, the PR
+disappears, or the review cannot be posted, stop and report the blocking state.
 
 ## Approval
 
@@ -86,4 +102,6 @@ each handoff so a resumed run cannot mistake a stale roast for a clean one.
 
 - Follow the Handoff Contract in `context/personality.md` (target repo copy when present, else `${CLAUDE_PLUGIN_ROOT}/context/personality.md`; if the target copy lacks that section, use the bundled contract).
 - State the current cycle, every cycle's finding count, and PR head.
+- List every declined finding with its reason, read from the PR's threads, not
+  from memory.
 - When clean, hand off to `Haulmaster` / `land` instead of invoking it.

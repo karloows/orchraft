@@ -93,7 +93,8 @@ Do not explore unrelated files or rerun unchanged validation.
       Autonomous Mode for `ship` or `warpath` that explicitly includes
       `resolve`. Only resolve a thread whose finding this diff actually fixes.
     - A declined finding gets a reply, never a silent resolve, and posting that
-      reply needs the current-turn go-ahead. Replying and resolving are
+      reply needs the current-turn go-ahead, or, only during a `warpath` run,
+      verified `autonomous.warpath` that includes `decline`. Replying and resolving are
       separate actions, each with its own go-ahead.
 
 ## Guardrails

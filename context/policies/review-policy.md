@@ -75,7 +75,7 @@ wording or severity is a claim, not proof.
 
 - **Fix** — the problem is real.
 - **Dismiss** — the finding is false. Show the evidence (the caller, the guard,
-  the rule, the run), and get the user's go-ahead per `approval-policy.md`
+  the rule, the run), and get the go-ahead `approval-policy.md` requires
   before posting the decline.
 - **Ask** — the finding is about security or data loss, is rated Critical, or
   is unclear. Never dismiss one of these without the user's answer, however

@@ -55,7 +55,8 @@ Deciding a review finding won't be fixed, and explaining why, is not
 exempt from this either. Posting that reasoning as a reply on the PR is
 itself a mutation (a comment) and needs the same current-turn go-ahead as
 resolving the thread would — a decision reached in chat does not auto-post
-to GitHub.
+to GitHub. The one exception is a verified `autonomous.warpath` entry naming
+`decline`, described under Autonomous Mode.
 
 ## Project Overrides
 
@@ -117,6 +118,13 @@ writes down, not something a skill infers or a single chat reply grants.
   finding or resolving an unfixed thread. A `ship` entry may also name
   `resolve` for the same scoped thread-resolution step. Neither authorizes
   merging, force-pushing, deleting, or closing/reopening issues.
+- Only a `warpath` entry may also name `decline`. It covers posting the
+  reasoned decline reply, with evidence, on an inline review thread during a
+  Warpath run, for a finding the Triage section of `review-policy.md` lets
+  you dismiss. It never covers a finding about security or data loss, one
+  rated Critical, or one that is unclear; those still need the user's answer.
+  It does not cover resolving the thread. A `ship` entry naming `decline` is
+  ignored.
 - Regardless of Autonomous Mode, always get the current-turn go-ahead for:
   merging a pull request, force-pushing, deleting a branch or repository, and
   closing or reopening an issue. These stay gated because a wrong call is
