@@ -130,7 +130,7 @@ hooks, and CI checks should win.
   gates.
 - `skills/warpath/SKILL.md`: AI-driven orchestration workflow that repeats
   fix → ship → roast until the latest roast reports zero findings, then hands
-  off to land without merging.
+  off to land without merging; stops after 5 roast rounds.
 - `skills/watchtower/SKILL.md`: AI-driven read-only status nudge that
   surfaces actionable PR state without mutating git or GitHub.
 
