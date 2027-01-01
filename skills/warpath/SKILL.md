@@ -18,8 +18,8 @@ findings instead of stopping after one ship or roast pass.
    fixes, per `ship` and `context/policies/approval-policy.md`.
 4. Run `roast` against the current pull-request head, including the initial
    head when no prior roast exists.
-5. If findings remain, repeat from step 2, unless this was the
-   [round limit](#round-limit); otherwise the latest roast is clean.
+5. If the latest roast is clean, continue to step 6. If findings remain, repeat
+   from step 2, unless this was the [round limit](#round-limit): then stop.
 6. Recommend `Haulmaster` / `land`; do not merge as part of this loop.
 
 ## Command Card
