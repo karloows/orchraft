@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/karloows/orchraft/compare/v1.7.0...v1.8.0) (2027-01-01)
+
+
+### Features
+
+* stop warpath after five review rounds ([#105](https://github.com/karloows/orchraft/issues/105)) ([b720180](https://github.com/karloows/orchraft/commit/b720180df544c7f6954969635be6b2df47301182))
+
 ## [1.7.0](https://github.com/karloows/orchraft/compare/v1.6.0...v1.7.0) (2027-01-01)
 
 
